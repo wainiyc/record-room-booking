@@ -1,0 +1,37 @@
+# ============ 依赖 ============
+node_modules/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# ============ 运行时产物（本地保留，不入库）============
+*.log
+npm-debug.log*
+.pm2/
+src/php-web/config.php
+src/php-web/install.lock
+src/php-web/api/../install.lock
+
+# ============ 敏感凭据（仅本地）============
+# src/server/.env 是有意入库的脱敏占位版；以下为本地真实凭据的常见载体，
+# 一律不入库。
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ============ 编辑器 / 系统 ============
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============ 大文件与临时物 ============
+*.zip
+*.7z
+*.rar
+~$*
+*.tmp
+*.bak

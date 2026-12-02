@@ -1,0 +1,929 @@
+/* =========================================================
+   录播教室预约管理系统 · 自定义样式
+   基于 Bootstrap 5
+   ========================================================= */
+
+:root {
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --maint: #ef4444;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: #f1f5f9;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------------- 登录 / 安装 ---------------- */
+
+body.page-login,
+body.page-install {
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 45%, #eff6ff 100%);
+}
+
+.login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 940px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    min-height: 520px;
+}
+
+.login-card-sm {
+    max-width: 420px;
+    min-height: auto;
+    display: block;
+}
+
+.login-side {
+    flex: 0 0 44%;
+    background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+    color: #fff;
+    padding: 44px 36px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.login-side::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.login-side-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.login-logo {
+    font-size: 44px;
+    line-height: 1;
+}
+
+.login-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+    line-height: 1.35;
+}
+
+.login-desc {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    margin-bottom: 26px;
+}
+
+.login-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.login-features li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+
+.login-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #a5f3fc;
+    font-weight: 700;
+}
+
+.login-main {
+    flex: 1;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.install-logo {
+    font-size: 46px;
+    line-height: 1;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--brand-dark);
+    padding-left: 10px;
+    border-left: 4px solid var(--brand);
+    margin-bottom: 14px;
+}
+
+/* 安装进度日志 */
+.install-log {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    max-height: 260px;
+    overflow-y: auto;
+    min-height: 120px;
+}
+
+.install-log .log-line {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.install-log .log-ok {
+    color: #4ade80;
+}
+
+.install-log .log-err {
+    color: #fca5a5;
+}
+
+.install-log .log-pending {
+    color: #93c5fd;
+}
+
+.install-log .log-done {
+    color: #fde68a;
+}
+
+/* ---------------- 顶部导航 ---------------- */
+
+.app-navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 16px;
+}
+
+.brand-icon {
+    font-size: 20px;
+}
+
+.app-navbar-dark {
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: none;
+}
+
+.app-navbar-dark .navbar-brand {
+    color: #fff;
+}
+
+.user-chip {
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 999px;
+}
+
+button.user-chip {
+    border: 1px solid #dbeafe;
+    font-size: 13px;
+    line-height: 1.25;
+    max-width: 60vw;
+}
+
+button.user-chip:hover,
+button.user-chip:focus {
+    background: #e0e7ff;
+    color: #312e81;
+    border-color: #c7d2fe;
+}
+
+@media (min-width: 576px) {
+    button.user-chip > span {
+        display: inline-block;
+        max-width: 40vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+}
+
+.app-navbar-dark .user-chip {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+/* ---------------- 公告 ---------------- */
+
+.announcement {
+    border-left: 4px solid #f59e0b;
+    background: #fffbeb;
+    border-radius: 10px;
+}
+
+/* ---------------- 日历 ---------------- */
+
+#calendar {
+    min-height: 520px;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fc .fc-button {
+    border-radius: 8px;
+    font-size: 13px;
+    text-transform: none;
+}
+
+.fc .fc-button-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+.fc .fc-button-primary:not(:disabled):hover,
+.fc .fc-button-primary:not(:disabled):focus {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+    background: var(--brand-dark);
+    border-color: var(--brand-dark);
+}
+
+.fc .fc-button:disabled {
+    opacity: 0.55;
+}
+
+.fc .fc-daygrid-event {
+    border-radius: 6px;
+    padding: 1px 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fc .fc-event-title {
+    font-weight: 500;
+}
+
+.fc .ev-closed {
+    opacity: 0.55;
+}
+
+.fc .fc-day-today {
+    background: #eff6ff !important;
+}
+
+.fc .fc-list-day-cushion {
+    background: #f8fafc;
+}
+
+.legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.dot-mine {
+    background: #2563eb;
+}
+
+.dot-other {
+    background: #64748b;
+}
+
+.dot-maint {
+    background: var(--maint);
+}
+
+/* ---------------- 我的预约 ---------------- */
+
+.mine-list {
+    max-height: 620px;
+    overflow-y: auto;
+}
+
+.mine-item {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.mine-item:last-child {
+    border-bottom: none;
+}
+
+.mine-item .mine-time {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.mine-item.is-cancelled {
+    opacity: 0.62;
+}
+
+/* 管理员修改标记 */
+.admin-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.empty-state {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-state .emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* ---------------- 管理后台 ---------------- */
+
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    height: 100%;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--brand-dark);
+}
+
+.admin-tabs .nav-link {
+    color: var(--muted);
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 6px 16px;
+}
+
+.admin-tabs .nav-link.active {
+    background: var(--brand);
+    color: #fff;
+}
+
+.admin-table td,
+.admin-table th {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.admin-table .badge {
+    font-weight: 500;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------------- 通用 ---------------- */
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--line);
+    border-top-left-radius: 14px !important;
+    border-top-right-radius: 14px !important;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.modal-content {
+    border: none;
+    border-radius: 16px;
+}
+
+.toast-container {
+    z-index: 1090;
+}
+
+/* 详情弹窗内的小表格 */
+.detail-list dt {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.detail-list dd {
+    font-size: 14px;
+    margin-bottom: 10px;
+    word-break: break-all;
+}
+
+/* ---------------- 响应式 ---------------- */
+
+@media (max-width: 991.98px) {
+    .login-side {
+        display: none;
+    }
+
+    .login-main {
+        padding: 32px 24px;
+    }
+
+    .login-card {
+        min-height: auto;
+    }
+
+    .mine-list {
+        max-height: 420px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .login-main {
+        padding: 26px 18px;
+    }
+
+    #calendar {
+        min-height: 420px;
+    }
+
+    .fc .fc-toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 15px;
+    }
+
+    .admin-tabs .nav-link {
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   冲突日程卡片（预约失败时直接查看冲突方信息）
+   ========================================================= */
+
+.conflict-box {
+    border: 1px dashed #f87171;
+    background: #fef2f2;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+}
+
+.conflict-box .badge {
+    font-weight: 500;
+}
+
+/* 冲突日程在日历中闪烁定位 */
+.ev-flash {
+    animation: evFlash 0.9s ease-in-out infinite;
+    z-index: 5;
+}
+
+@keyframes evFlash {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.55);
+    }
+}
+
+/* =========================================================
+   手机端右下角悬浮预约按钮（仅手机端显示，电脑端不影响）
+   ========================================================= */
+
+.fab-book {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 1035;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #4f46e5 100%);
+    box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.75);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab-book:active {
+    transform: scale(0.96);
+    box-shadow: 0 6px 14px -8px rgba(37, 99, 235, 0.85);
+}
+
+.fab-book .fab-icon {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* =========================================================
+   手机端顶部账户条（替代标题栏，无站点名称）
+   ========================================================= */
+
+.mobile-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e2e8f0;
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+}
+
+.mobile-account .account-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.mobile-account .avatar {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+.mobile-account .account-meta {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.mobile-account .account-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 40vw;
+}
+
+.mobile-account .account-phone {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.mobile-account .account-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.mobile-account .account-actions .btn {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+}
+
+/* =========================================================
+   手机端专项优化（仅手机端生效，电脑端保持原样）
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    /* ---------- 整体观感 ---------- */
+    .page-dashboard {
+        padding-bottom: 96px;
+    }
+
+    .page-dashboard .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-top: 12px !important;
+    }
+
+    .page-dashboard .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -22px rgba(15, 23, 42, 0.5);
+    }
+
+    .page-dashboard .card-header {
+        padding: 12px 14px;
+        font-size: 14px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .page-dashboard .card-body {
+        padding: 12px 14px;
+    }
+
+    /* ---------- 顶部：无标题栏，账户条吸顶 ---------- */
+    .page-dashboard .app-navbar {
+        display: none !important;
+    }
+
+    .page-dashboard .mobile-account {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    }
+
+    /* ---------- 公告 ---------- */
+    .page-dashboard .announcement {
+        border: none;
+        border-left: 4px solid #f59e0b;
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 13px;
+        line-height: 1.6;
+        align-items: flex-start;
+    }
+
+    .page-dashboard .announcement-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .page-dashboard .announcement > .flex-grow-1 {
+        min-width: 0;
+    }
+
+    .page-dashboard .announcement-more {
+        flex: 0 0 auto;
+        align-self: flex-start;
+        padding: 2px 4px;
+        font-size: 12.5px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .page-dashboard .announcement.is-clickable {
+        cursor: pointer;
+    }
+
+    .announcement-full {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #334155;
+        word-break: break-word;
+    }
+
+    /* ---------- 日历：列表视图 ---------- */
+    #calendar {
+        min-height: 0;
+    }
+
+    .fc {
+        font-size: 13px;
+    }
+
+    .fc .fc-toolbar {
+        margin-bottom: 10px !important;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .fc .fc-button {
+        padding: 5px 12px;
+        font-size: 12.5px;
+    }
+
+    .fc .fc-list {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .fc .fc-list-day-cushion {
+        background: #f8fafc;
+        padding: 8px 12px;
+    }
+
+    .fc .fc-list-day-text,
+    .fc .fc-list-day-side-text {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .fc .fc-list-event td {
+        padding: 10px 12px;
+        vertical-align: middle;
+    }
+
+    .fc .fc-list-event-title,
+    .fc .fc-list-event-title a {
+        font-size: 13.5px;
+        font-weight: 500;
+    }
+
+    .fc .fc-list-event-time {
+        font-size: 12px;
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    .fc .fc-list-event-dot {
+        border-width: 4px;
+    }
+
+    .fc .fc-list-empty {
+        background: #fff;
+        padding: 26px 12px;
+        border-radius: 12px;
+    }
+
+    .fc .fc-list-empty-cushion {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    /* ---------- 我的预约：卡片化 ---------- */
+    .mine-list {
+        max-height: none;
+        padding: 10px;
+    }
+
+    .mine-item {
+        padding: 12px;
+        margin-bottom: 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .mine-item:last-child {
+        margin-bottom: 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .mine-item .mine-time {
+        font-size: 12.5px;
+    }
+
+    /* ---------- 弹窗 ---------- */
+    .modal-fullscreen-md-down .modal-footer {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal-fullscreen-md-down .modal-body {
+        padding-top: 14px;
+    }
+
+    /* ---------- 后台 ---------- */
+    .page-admin .stat-card {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .page-admin .stat-value {
+        font-size: 20px;
+    }
+
+    .page-admin .card-header {
+        padding: 10px 12px;
+    }
+
+    .page-admin .admin-tabs {
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+
+    .page-admin .admin-tabs .nav-link {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-table td,
+    .admin-table th {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .detail-list dt,
+    .detail-list dd {
+        font-size: 13px;
+    }
+
+    .mobile-account {
+        padding: 9px 10px;
+    }
+
+    .mobile-account .account-name {
+        max-width: 34vw;
+    }
+
+    .fab-book {
+        padding: 11px 16px;
+        font-size: 14.5px;
+    }
+}

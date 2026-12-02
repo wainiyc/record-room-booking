@@ -1,0 +1,2 @@
+.conflict-card { border-left: 8rpx solid #ef4444; }
+.conflict-card .item-actions { margin-top: 24rpx; }

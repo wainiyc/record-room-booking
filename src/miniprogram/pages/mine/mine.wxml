@@ -1,0 +1,47 @@
+<view class="page page-with-fab">
+    <view class="board-head mine-head">
+        <text class="board-title">我的预约</text>
+        <text class="board-sub">共 {{total}} 条记录 · 尚未开始的预约可修改或取消</text>
+    </view>
+
+    <view class="state-box" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-desc">正在加载…</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">加载失败</text>
+        <text class="state-desc">{{errorText}}</text>
+        <button class="btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-title">还没有预约记录</text>
+        <text class="state-desc">点击右下角按钮，发起第一次预约</text>
+    </view>
+
+    <block wx:else>
+        <view class="list-item" wx:for="{{list}}" wx:key="id">
+            <view class="item-head">
+                <text class="item-title">{{item.purpose_text}}</text>
+                <text class="tag {{item.status === 1 ? 'tag-blue' : 'tag-gray'}}">{{item.status_text}}</text>
+            </view>
+            <view class="item-line">{{item.timeText}}</view>
+            <view class="item-line admin-note" wx:if="{{item.admin_modified === 1}}">
+                ✎ 管理员已修改{{item.admin_note ? '：' + item.admin_note : ''}}
+            </view>
+            <view class="item-line" wx:if="{{item.status === 0 && item.cancel_reason}}">
+                取消原因：{{item.cancel_reason}}
+            </view>
+            <view class="item-actions">
+                <button class="btn-mini btn-plain" data-id="{{item.id}}" bindtap="viewDetail">详情</button>
+                <button class="btn-mini btn-ghost" wx:if="{{item.can_edit}}" data-id="{{item.id}}" bindtap="editItem">修改</button>
+                <button class="btn-mini btn-danger" wx:if="{{item.can_cancel}}" data-id="{{item.id}}" bindtap="cancelItem">取消</button>
+            </view>
+        </view>
+    </block>
+
+    <view class="fab" bindtap="goBook">＋ 立即预约</view>
+</view>

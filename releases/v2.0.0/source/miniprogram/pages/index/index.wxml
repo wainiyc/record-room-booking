@@ -1,0 +1,29 @@
+<view class="launch-page">
+    <view class="launch-brand">
+        <view class="launch-logo">录</view>
+        <text class="launch-title">录播教室预约</text>
+        <text class="launch-sub">微信一键登录 · 可视化排期 · 严格防冲突</text>
+    </view>
+
+    <view class="card launch-card" wx:if="{{status === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-desc">正在连接服务器…</text>
+    </view>
+
+    <block wx:elif="{{status === 'error'}}">
+        <view class="notice notice-red">
+            <text class="strong">暂时无法连接服务器</text>
+            <text>{{errorText}}</text>
+        </view>
+        <view class="card">
+            <view class="field">
+                <text class="field-label">后端服务地址</text>
+                <input class="field-input" value="{{apiBase}}" bindinput="onBaseInput"
+                       placeholder="https://your-domain.com" />
+                <text class="field-hint">正式环境需使用已备案的 HTTPS 域名，并在小程序后台配置 request 合法域名</text>
+            </view>
+            <button class="btn-primary" bindtap="saveBase">保存并重试</button>
+            <button class="btn-ghost" bindtap="goLogin">仍要进入登录页</button>
+        </view>
+    </block>
+</view>

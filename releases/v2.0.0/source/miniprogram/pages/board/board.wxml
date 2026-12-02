@@ -1,0 +1,69 @@
+<view class="page page-with-fab">
+    <view class="board-head">
+        <view class="board-head-top">
+            <text class="board-title">{{siteName}}</text>
+            <text class="tag tag-blue">{{userName}}</text>
+        </view>
+        <text class="board-sub">蓝色为自己预约，灰色为他人预约，红色为维护时段（不可预约）</text>
+    </view>
+
+    <view class="notice" wx:if="{{announcement}}">
+        <text class="strong">公告：</text><text>{{announcement}}</text>
+    </view>
+
+    <view class="card week-card">
+        <view class="week-nav">
+            <button class="week-btn" bindtap="prevWeek">‹ 上一周</button>
+            <text class="week-range">{{weekRange}}</text>
+            <button class="week-btn" bindtap="nextWeek">下一周 ›</button>
+        </view>
+        <scroll-view scroll-x class="day-scroll">
+            <view class="day-list">
+                <view wx:for="{{days}}" wx:key="date"
+                      class="day-item {{item.date === selectedDate ? 'day-active' : ''}}"
+                      data-date="{{item.date}}" bindtap="onSelectDate">
+                    <text class="day-week">{{item.weekday}}</text>
+                    <text class="day-num">{{item.day}}</text>
+                    <text class="day-today" wx:if="{{item.isToday}}">今天</text>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+
+    <view class="section-title">{{selectedLabel}} · 共 {{events.length}} 条安排</view>
+
+    <view class="state-box" wx:if="{{viewState === 'loading'}}">
+        <view class="spinner"></view>
+        <text class="state-desc">正在加载排期…</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">加载失败</text>
+        <text class="state-desc">{{errorText}}</text>
+        <button class="btn-primary" bindtap="load">重新加载</button>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-title">当天暂无安排</text>
+        <text class="state-desc">该日期教室空闲，可以发起预约</text>
+    </view>
+
+    <block wx:else>
+        <view class="list-item event-item {{item.isMaintenance ? 'event-maint' : (item.mine ? 'event-mine' : '')}}"
+              wx:for="{{events}}" wx:key="id"
+              data-rid="{{item.rid}}" data-maint="{{item.isMaintenance}}"
+              data-remark="{{item.remark}}" bindtap="onEventTap">
+            <view class="item-head">
+                <text class="item-title">{{item.title}}</text>
+                <text class="tag {{item.isMaintenance ? 'tag-red' : (item.mine ? 'tag-blue' : 'tag-gray')}}">{{item.badge}}</text>
+            </view>
+            <view class="item-line">{{item.timeText}}</view>
+            <view class="item-line" wx:if="{{item.purpose}}">用途：{{item.purpose}}</view>
+            <view class="item-line" wx:if="{{item.remark}}">说明：{{item.remark}}</view>
+        </view>
+    </block>
+
+    <view class="fab" bindtap="goBook">＋ 立即预约</view>
+</view>

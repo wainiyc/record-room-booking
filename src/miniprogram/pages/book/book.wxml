@@ -1,0 +1,72 @@
+<view class="page">
+    <view class="brand">
+        <text class="brand-title">{{isEdit ? '修改预约' : '预约录播教室'}}</text>
+        <text class="brand-sub">支持跨天预约；单次时长 10 分钟 ~ 31 天，提交后由后端严格校验冲突</text>
+    </view>
+
+    <view class="card">
+        <view class="field">
+            <text class="field-label">开始时间</text>
+            <view class="field-row">
+                <picker mode="date" value="{{startDate}}" start="{{minDate}}" bindchange="onStartDate">
+                    <view class="picker-value">{{startDate}}</view>
+                </picker>
+                <picker mode="time" value="{{startTime}}" bindchange="onStartTime">
+                    <view class="picker-value">{{startTime}}</view>
+                </picker>
+            </view>
+        </view>
+
+        <view class="field">
+            <text class="field-label">结束时间</text>
+            <view class="field-row">
+                <picker mode="date" value="{{endDate}}" start="{{minDate}}" bindchange="onEndDate">
+                    <view class="picker-value">{{endDate}}</view>
+                </picker>
+                <picker mode="time" value="{{endTime}}" bindchange="onEndTime">
+                    <view class="picker-value">{{endTime}}</view>
+                </picker>
+            </view>
+        </view>
+
+        <view class="field">
+            <text class="field-label">预约用途</text>
+            <picker mode="selector" range="{{purposes}}" value="{{purposeIndex}}" bindchange="onPurpose">
+                <view class="picker-value">{{purpose}}</view>
+            </picker>
+        </view>
+
+        <view class="field" wx:if="{{showExtra}}">
+            <text class="field-label">补充说明（必填，最多 200 字）</text>
+            <input class="field-input" maxlength="200" placeholder="请简要说明用途"
+                   value="{{extra}}" bindinput="onExtra" />
+        </view>
+
+        <view class="notice notice-red" wx:if="{{errorText}}">{{errorText}}</view>
+
+        <button class="btn-primary" bindtap="submit" loading="{{loading}}" disabled="{{loading}}">
+            {{isEdit ? '保存修改' : '提交预约'}}
+        </button>
+        <button class="btn-ghost btn-plain" bindtap="goBack">取消</button>
+    </view>
+
+    <view class="card conflict-card" wx:if="{{conflict}}">
+        <view class="item-head">
+            <text class="card-title">冲突日程</text>
+            <text class="tag tag-red">不可预约</text>
+        </view>
+        <view class="item-line">{{conflict.timeText}}</view>
+        <view class="item-line" wx:if="{{conflict.nameText}}">{{conflict.nameText}}</view>
+        <view class="item-line" wx:if="{{conflict.purposeText}}">{{conflict.purposeText}}</view>
+        <view class="item-line" wx:if="{{conflict.remark}}">{{conflict.remark}}</view>
+        <view class="item-actions">
+            <button class="btn-mini btn-ghost" wx:if="{{conflict.canView}}" bindtap="viewConflict">查看日程</button>
+            <button class="btn-mini btn-danger" wx:if="{{conflict.canCancel}}" bindtap="cancelConflict">取消这条预约</button>
+        </view>
+        <text class="field-hint">请调整时间后重新提交，或与对方 / 管理员协调</text>
+    </view>
+
+    <view class="notice notice-blue">
+        <text>维护时段内不可预约；若该时段已有其他预约，提交时会自动提示对方信息以便协调。</text>
+    </view>
+</view>

@@ -1,0 +1,45 @@
+<view class="page">
+    <view class="brand">
+        <text class="brand-title">录播教室预约</text>
+        <text class="brand-sub">微信一键登录，首次使用填写姓名与手机号后即可预约录播教室</text>
+    </view>
+
+    <view class="notice" wx:if="{{announcement}}">
+        <text class="strong">公告：</text>
+        <text>{{announcement}}</text>
+    </view>
+
+    <view class="notice notice-blue" wx:if="{{devMode}}">
+        <text>演示模式：服务端尚未配置小程序 AppID / AppSecret，当前以本机演示身份登录。正式上线前请在服务端 .env 中配置微信凭证。</text>
+    </view>
+
+    <view class="notice notice-red" wx:if="{{errorText}}">{{errorText}}</view>
+
+    <view class="card">
+        <view class="feature-list">
+            <view class="feature-item"><text class="feature-dot">1</text><text>微信一键登录，无需记忆密码</text></view>
+            <view class="feature-item"><text class="feature-dot">2</text><text>按日期查看排期，避开维护时段</text></view>
+            <view class="feature-item"><text class="feature-dot">3</text><text>后端事务加锁，杜绝重复预约</text></view>
+        </view>
+        <button class="btn-primary" bindtap="doLogin" loading="{{loading}}" disabled="{{loading}}">
+            微信一键登录
+        </button>
+        <button class="btn-ghost" bindtap="goAdmin">管理员入口</button>
+        <button class="btn-ghost btn-plain" bindtap="openSetting">服务地址设置</button>
+    </view>
+
+    <view class="login-foot">遇到问题请联系管理员</view>
+
+    <view class="pop-mask" wx:if="{{showSetting}}" bindtap="closeSetting"></view>
+    <view class="pop-panel" wx:if="{{showSetting}}">
+        <text class="pop-title">服务地址设置</text>
+        <view class="field">
+            <text class="field-label">后端 API 地址</text>
+            <input class="field-input" value="{{apiBase}}" bindinput="onBaseInput"
+                   placeholder="https://your-domain.com" />
+            <text class="field-hint">开发调试可用 http://localhost:3000；正式发布必须为已备案 HTTPS 域名</text>
+        </view>
+        <button class="btn-primary" bindtap="saveSetting">保存</button>
+        <button class="btn-ghost btn-plain" bindtap="closeSetting">取消</button>
+    </view>
+</view>

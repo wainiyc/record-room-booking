@@ -1,0 +1,39 @@
+.board-head {
+    box-sizing: border-box;
+    padding: 32rpx;
+    margin-bottom: 20rpx;
+    border-radius: 20rpx;
+    background: linear-gradient(135deg, #2563eb, #4f8ef7);
+    color: #ffffff;
+}
+.board-head-top { display: flex; align-items: center; justify-content: space-between; }
+.board-title { font-size: 34rpx; font-weight: 700; }
+.board-sub { display: block; margin-top: 14rpx; font-size: 23rpx; opacity: 0.9; line-height: 1.6; }
+
+.week-card { padding: 20rpx 16rpx 24rpx; }
+.week-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
+.week-range { font-size: 25rpx; color: #475569; }
+.week-btn {
+    width: auto; min-width: 0; margin: 0; padding: 0 16rpx;
+    height: 56rpx; line-height: 56rpx; font-size: 23rpx;
+    background: #f1f5f9; color: #475569; border-radius: 10rpx;
+}
+.day-scroll { width: 100%; white-space: nowrap; }
+.day-list { display: flex; gap: 12rpx; }
+.day-item {
+    flex: 0 0 88rpx;
+    box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16rpx 0;
+    border-radius: 14rpx;
+    background: #f8fafc;
+}
+.day-active { background: #2563eb; }
+.day-week { font-size: 22rpx; color: #64748b; }
+.day-num { margin-top: 8rpx; font-size: 32rpx; font-weight: 700; color: #1f2937; }
+.day-today { margin-top: 4rpx; font-size: 20rpx; color: #2563eb; }
+.day-active .day-week, .day-active .day-num, .day-active .day-today { color: #ffffff; }
+
+.event-item { border-left: 8rpx solid #64748b; }
+.event-mine { border-left-color: #2563eb; }
+.event-maint { border-left-color: #ef4444; background: #fff7f7; }

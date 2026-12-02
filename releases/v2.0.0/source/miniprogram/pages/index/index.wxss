@@ -1,0 +1,46 @@
+.launch-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 120rpx 32rpx 60rpx;
+    background: linear-gradient(180deg, #e8f0ff 0%, #f4f6fb 55%);
+}
+
+.launch-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 56rpx;
+}
+
+.launch-logo {
+    width: 128rpx;
+    height: 128rpx;
+    line-height: 128rpx;
+    text-align: center;
+    border-radius: 36rpx;
+    background: linear-gradient(135deg, #2563eb, #4f8ef7);
+    color: #ffffff;
+    font-size: 60rpx;
+    font-weight: 700;
+    box-shadow: 0 12rpx 30rpx rgba(37, 99, 235, 0.28);
+}
+
+.launch-title {
+    margin-top: 28rpx;
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.launch-sub {
+    margin-top: 12rpx;
+    font-size: 25rpx;
+    color: #64748b;
+}
+
+.launch-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64rpx 32rpx;
+}

@@ -1,0 +1,29 @@
+.feature-list { margin-bottom: 36rpx; }
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 0;
+    font-size: 26rpx;
+    color: #475569;
+}
+
+.feature-dot {
+    width: 40rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+    margin-right: 20rpx;
+    border-radius: 50%;
+    background: #e0ecff;
+    color: #2563eb;
+    font-size: 22rpx;
+    font-weight: 600;
+}
+
+.login-foot {
+    margin-top: 40rpx;
+    text-align: center;
+    font-size: 24rpx;
+    color: #94a3b8;
+}

@@ -1,0 +1,7 @@
+node_modules/
+*.log
+npm-debug.log*
+
+# 注意：本仓库的 src/server/.env 已脱敏为占位值，因此有意纳入版本管理，
+# 以便公开仓库中能直接看到完整变量清单。本地填入真实凭据后请勿提交：
+#   git update-index --skip-worktree src/server/.env
